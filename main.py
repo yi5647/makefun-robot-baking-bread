@@ -14,6 +14,7 @@ def main() -> None:
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
     if not os.path.isfile(src):
         sys.exit("entry.png missing next to main.py")
+    # The judge gate: a square 1024x1024 PNG of at most 1 MiB.
     size = os.path.getsize(src)
     if size > 1024 * 1024:
         sys.exit(f"entry.png is {size} bytes, over the 1 MiB limit")
