@@ -14,8 +14,11 @@ def main() -> None:
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
     if not os.path.isfile(src):
         sys.exit("entry.png missing next to main.py")
+    size = os.path.getsize(src)
+    if size > 1024 * 1024:
+        sys.exit(f"entry.png is {size} bytes, over the 1 MiB limit")
     shutil.copyfile(src, "/output/entry.png")
-    print("wrote /output/entry.png", os.path.getsize("/output/entry.png"), "bytes")
+    print("wrote /output/entry.png", size, "bytes")
 
 
 if __name__ == "__main__":
